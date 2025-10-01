@@ -1,0 +1,18 @@
+services:
+  Frontend:
+    build: ./frontend/project
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+      - backend-fastapi
+
+  backend:
+    build: ./backend/G-M
+    ports:
+      - "8080:8080"
+
+  backend-fastapi:
+    build: ./backend-fastapi
+    ports:
+      - "8000:8000"
